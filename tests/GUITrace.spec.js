@@ -1,0 +1,15 @@
+const {test, Expect}=require('@playwright/test')
+
+test('GUITrace',async({page, context})=>{
+    await context.tracing.start({snapshots: true, screenshot:true})
+    await page.goto('https://www.saucedemo.com/v1/')
+    await page.fill("//input[@id='user-name']",'standard_user')
+    await page.fill("//input[@id='password']",'secret_sauce')
+    await page.click("//input[@id='login-button']")
+    await page.click("body > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > div:nth-child(3) > button:nth-child(2)")
+    await page.click("//a[@class='shopping_cart_link fa-layers fa-fw']//*[name()='svg']")
+    await page.click("//button[normalize-space()='REMOVE']")
+    await page.click("//button[normalize-space()='Open Menu']")
+    await page.click("//a[@id='logout_sidebar_link']")
+    await context.tracing.stop({path:'trace1.zip'})
+})

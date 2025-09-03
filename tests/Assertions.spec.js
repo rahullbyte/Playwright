@@ -1,0 +1,27 @@
+const { test, expect } = require('@playwright/test')
+
+test('AssertionsTest', async ({ page }) => {
+    await page.goto('https://demo.nopcommerce.com/register?returnUrl=%2Fsitemap');
+    await expect(page).toHaveURL('https://demo.nopcommerce.com/register?returnUrl=%2Fsitemap');
+    await expect(page).toHaveTitle('nopCommerce demo store. Register')
+    const logo = await page.getByAltText('nopCommerce demo store')
+    await expect(logo).toBeVisible()
+    const searchbox = await page.locator("//input[@id='small-searchterms']")
+    await expect(searchbox).toBeEnabled()
+    const gendermale = await page.locator("//input[@id='gender-male']")
+    await gendermale.click()
+    await expect(gendermale).toBeChecked()
+    const newsletter = await page.locator("//input[@id='Newsletter']")
+    await expect(newsletter).toBeChecked()
+    const regbutton = await page.locator("//button[@id='register-button']")
+    await expect(regbutton).toHaveAttribute('type', 'submit')
+    const regtext = await page.locator("//button[@id='register-button']")
+    await expect(regtext).toHaveText('Register')
+    const containtext = await page.locator("//button[@id='register-button']")
+    await expect(containtext).toContainText('Reg')
+    const value = await page.locator("//input[@id='Email']")
+    await value.fill('test@email.com')
+    await expect(value).toHaveValue('test@email.com')
+    const Options = await page.locator("select[name='DateOfBirthDay']")
+    await expect(Options).toHaveCount(1)
+})
